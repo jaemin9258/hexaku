@@ -638,7 +638,7 @@
 
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.05s!important;animation-iteration-count:1!important;transition-duration:.05s!important}
-    .slot.item svg, .stage.shake #board, .stage.shake #fxCanvas{animation:none!important}
+    .slot.item svg, .stage.shake #board, .stage.shake #fxCanvas, .stage.shake-heavy #board, .stage.shake-heavy #fxCanvas{animation:none!important}
   }
 </style>
 </head>
@@ -855,17 +855,9 @@ const THEMES = {
     recess:'#272523', recessEdge:'#1B1918', cream:'#1E1C1A', overlay:'rgba(243,239,234,.96)', btnInk:'#FAF7F2',
     inks:['#EAB828','#DF5E28','#D63834','#2A9D8F','#2E5EA8','#6D4C9E']
   },
-  // Tier 1: 미니멀 · 산뜻한 파스텔 입문 (300 - 600 젬)
-  braun: {
-    id:'braun', unlockType:'coin', unlock:0, cost:300, name:'Braun \'68', sub:'Anodized · Matte',
-    light:true, art:'braun', style:'matte', gemStyle:'flat', gemAccent:'#FF5500',
-    bg:'#ECEAE3', bgEdge:'#DDD9CE', wax:'#CFCBC0', waxHi:'#E2DFD6', waxDk:'#8A867C',
-    accent:'#FF5500', accentHi:'#FF7733',
-    recess:'#2B2B29', recessEdge:'#1C1C1A', cream:'#222220', overlay:'rgba(236,234,227,.96)', btnInk:'#FFFFFF',
-    inks:['#E5B21A','#FF5500','#C93B2B','#4D7C5B','#2D5E8C','#6B5D7B']
-  },
+  // Tier 1: 파스텔 · 공예 천연 소재 (350 - 1,450 젬)
   sakura: {
-    id:'sakura', unlockType:'coin', unlock:0, cost:450, name:'Blossom', sub:'Pastel Rose · Porcelain',
+    id:'sakura', unlockType:'coin', unlock:0, cost:350, name:'Blossom', sub:'Pastel Rose · Porcelain',
     light:true, art:'sakura', style:'porcelain', gemStyle:'ceramic', gemAccent:'#B45674',
     bg:'#F7E8EC', bgEdge:'#ECD4DC', wax:'#E4C2CC', waxHi:'#F4DCE3', waxDk:'#A8687C',
     accent:'#9E4B68', accentHi:'#BC6281',
@@ -873,16 +865,15 @@ const THEMES = {
     inks:['#E8B95C','#E8826E','#D86284','#58B49E','#6A92D6','#9E7AD0']
   },
   mint: {
-    id:'mint', unlockType:'coin', unlock:0, cost:600, name:'Matcha Mint', sub:'Celadon · Porcelain',
+    id:'mint', unlockType:'coin', unlock:0, cost:550, name:'Matcha Mint', sub:'Celadon · Porcelain',
     light:true, art:'mint', style:'porcelain', gemStyle:'ceramic', gemAccent:'#2F7E6B',
     bg:'#E5F1EC', bgEdge:'#D0E4DC', wax:'#B8D5CA', waxHi:'#D4E9E0', waxDk:'#538775',
     accent:'#2C6E5D', accentHi:'#3F8B78',
     recess:'#1C2E2A', recessEdge:'#12201D', cream:'#1B2D28', overlay:'rgba(229,241,236,.96)', btnInk:'#F6FBF9',
     inks:['#E8BC58','#E48264','#D4667E','#44AF94','#5690D2','#947ACE']
   },
-  // Tier 2: 공예 천연 소재 컬렉션 (900 - 1,450 젬)
   walnut: {
-    id:'walnut', unlockType:'coin', unlock:0, cost:900, name:'Tak Walnut', sub:'Oiled Wood · Brass',
+    id:'walnut', unlockType:'coin', unlock:0, cost:850, name:'Tak Walnut', sub:'Oiled Wood · Brass',
     light:false, art:'walnut', style:'classic', gemStyle:'gold', gemAccent:'#E6BE72',
     bg:'#291B13', bgEdge:'#160E09', wax:'#734C32', waxHi:'#8F6242', waxDk:'#3E2516',
     accent:'#E4BC74', accentHi:'#F2D296',
@@ -905,25 +896,17 @@ const THEMES = {
     recess:'#232325', recessEdge:'#161618', cream:'#222120', overlay:'rgba(245,244,240,.96)', btnInk:'#FAF8F2',
     inks:['#D9AB44','#D46C46','#BA4660','#2F8F7B','#3467A8','#7A5C9E']
   },
-  // Tier 3: 시그니처 플래그십 하이엔드 에디션 (2,000 - 3,500 젬)
+  // Tier 2: 시그니처 플래그십 하이엔드 에디션 (1,950 - 3,500 젬)
   studio: {
-    id:'studio', unlockType:'coin', unlock:0, cost:2000, name:'Teenage Studio', sub:'Smoked Acrylic · TE',
+    id:'studio', unlockType:'coin', unlock:0, cost:1950, name:'Teenage Studio', sub:'Smoked Acrylic · TE',
     light:false, art:'studio', style:'frosted', gemStyle:'silver', gemAccent:'#FF5C1A',
     bg:'#1A1B1E', bgEdge:'#0F1012', wax:'#454850', waxHi:'#676B75', waxDk:'#26282D',
     accent:'#FF5C1A', accentHi:'#FF7E47',
     recess:'#101114', recessEdge:'#08090B', cream:'#F2F3F5', overlay:'rgba(18,19,22,.96)', btnInk:'#FFFFFF',
     inks:['#FFD026','#FF5C1A','#FF3D6E','#24C89A','#36A2FF','#A578FF']
   },
-  kintsugi: {
-    id:'kintsugi', unlockType:'coin', unlock:0, cost:2400, name:'Kintsugi', sub:'Urushi Lacquer · Gold',
-    light:false, art:'kintsugi', style:'porcelain', gemStyle:'gold', gemAccent:'#F3D687',
-    bg:'#14161C', bgEdge:'#090A0E', wax:'#262A34', waxHi:'#3A404F', waxDk:'#D9B35C',
-    accent:'#E8C772', accentHi:'#F7DF9C',
-    recess:'#0C0E13', recessEdge:'#06070A', cream:'#F6F1E5', overlay:'rgba(14,16,22,.96)', btnInk:'#14120D',
-    inks:['#E3B960','#CF734A','#B84F5B','#5C987C','#4D7FA3','#896E9B']
-  },
   synthwave: {
-    id:'synthwave', unlockType:'coin', unlock:0, cost:2800, name:'Synthwave \'84', sub:'Neon Tube · Frosted',
+    id:'synthwave', unlockType:'coin', unlock:0, cost:2700, name:'Synthwave \'84', sub:'Neon Tube · Frosted',
     light:false, art:'synthwave', style:'frosted', gemStyle:'neon', gemAccent:'#22E6FF',
     bg:'#140826', bgEdge:'#070312', wax:'#28154A', waxHi:'#422275', waxDk:'#22E6FF',
     accent:'#38E8FF', accentHi:'#96F5FF',
@@ -938,7 +921,15 @@ const THEMES = {
     recess:'#070D19', recessEdge:'#04070E', cream:'#F5F0E3', overlay:'rgba(10,16,30,.95)', btnInk:'#0D121D',
     inks:['#F2CA66','#E87C52','#DF5886','#3AC2A6','#4F98EB','#9F7AE8']
   },
-  // Skill Trophies: 실력 달성 마일스톤 (1,000점 / 3,000점)
+  // Skill Trophies: 최고 점수 달성 마일스톤 (500 / 1,000 / 2,000 / 3,000점)
+  braun: {
+    id:'braun', unlockType:'score', unlock:500, cost:0, name:'Braun \'68', sub:'Anodized · Matte',
+    light:true, art:'braun', style:'matte', gemStyle:'flat', gemAccent:'#FF5500',
+    bg:'#ECEAE3', bgEdge:'#DDD9CE', wax:'#CFCBC0', waxHi:'#E2DFD6', waxDk:'#8A867C',
+    accent:'#FF5500', accentHi:'#FF7733',
+    recess:'#2B2B29', recessEdge:'#1C1C1A', cream:'#222220', overlay:'rgba(236,234,227,.96)', btnInk:'#FFFFFF',
+    inks:['#E5B21A','#FF5500','#C93B2B','#4D7C5B','#2D5E8C','#6B5D7B']
+  },
   lavender: {
     id:'lavender', unlockType:'score', unlock:1000, cost:0, name:'Lilac Mist', sub:'Pastel Lilac · Porcelain',
     light:true, art:'lavender', style:'porcelain', gemStyle:'ceramic', gemAccent:'#6A57A8',
@@ -946,6 +937,14 @@ const THEMES = {
     accent:'#5D4B99', accentHi:'#7663B8',
     recess:'#211D33', recessEdge:'#151224', cream:'#241F36', overlay:'rgba(236,232,246,.96)', btnInk:'#FAF8FF',
     inks:['#EBC062','#E78670','#D86892','#54B6A2','#6494E0','#9874DC']
+  },
+  kintsugi: {
+    id:'kintsugi', unlockType:'score', unlock:2000, cost:0, name:'Kintsugi', sub:'Urushi Lacquer · Gold',
+    light:false, art:'kintsugi', style:'porcelain', gemStyle:'gold', gemAccent:'#F3D687',
+    bg:'#14161C', bgEdge:'#090A0E', wax:'#262A34', waxHi:'#3A404F', waxDk:'#D9B35C',
+    accent:'#E8C772', accentHi:'#F7DF9C',
+    recess:'#0C0E13', recessEdge:'#06070A', cream:'#F6F1E5', overlay:'rgba(14,16,22,.96)', btnInk:'#14120D',
+    inks:['#E3B960','#CF734A','#B84F5B','#5C987C','#4D7FA3','#896E9B']
   },
   obsidian: {
     id:'obsidian', unlockType:'score', unlock:3000, cost:0, name:'Obsidian 24K', sub:'Matte Black · Prism',
@@ -1315,7 +1314,7 @@ const DB = {
 function isUnlocked(obj){
   if (!obj) return false;
   if (obj.unlockType === 'free') return true;
-  if (obj.unlockType === 'score') return best >= obj.unlock;
+  if (obj.unlockType === 'score') return best >= obj.unlock || purchased.has('board:' + obj.id) || purchased.has(obj.id);
   if (obj.unlockType === 'coin') return purchased.has('board:' + obj.id) || purchased.has(obj.id);
   return true;
 }
@@ -2052,18 +2051,39 @@ const CG = {
 /* ══════════ 60fps 파티클 · 시네마틱 아이템 · 코인 비행 VFX 엔진 ══════════ */
 const fxCanvas = document.getElementById('fxCanvas');
 const fxCtx = fxCanvas.getContext('2d');
-let particles = [], vfxList = [], fxRAF = 0;
+let particles = [], vfxList = [], fxRAF = 0, fxDpr = 1, gameGen = 0;
 
+function clearFxCanvas(){
+  fxCtx.save();
+  fxCtx.setTransform(1, 0, 0, 1, 0, 0);
+  fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+  fxCtx.restore();
+}
+function resetFx(){
+  if (fxRAF){ cancelAnimationFrame(fxRAF); fxRAF = 0; }
+  particles = [];
+  vfxList = [];
+  fxEl.innerHTML = '';
+  for (const r of boardEl.querySelectorAll('.ring')) r.remove();
+  clearFxCanvas();
+}
 function ensureFxLoop(){
   if (!fxRAF) fxRAF = requestAnimationFrame(stepFx);
 }
 function resizeFxCanvas(){
-  const r = stageEl.getBoundingClientRect();
-  if (!r.width || !r.height) return;
+  const w = stageEl.clientWidth || Math.round(stageEl.getBoundingClientRect().width);
+  const h = stageEl.clientHeight || Math.round(stageEl.getBoundingClientRect().height);
+  if (!w || !h) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  fxCanvas.width = Math.round(r.width * dpr);
-  fxCanvas.height = Math.round(r.height * dpr);
-  fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const bw = Math.round(w * dpr);
+  const bh = Math.round(h * dpr);
+  if (fxCanvas.width !== bw || fxCanvas.height !== bh || fxDpr !== dpr){
+    fxDpr = dpr;
+    fxCanvas.width = bw;
+    fxCanvas.height = bh;
+  }
+  fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+  if (!particles.length && !vfxList.length) clearFxCanvas();
 }
 function spawnParticles(bx, by, color, count, power){
   if (REDUCED_MOTION) return;
@@ -2107,8 +2127,10 @@ function spawnCoinFly(bx, by, amount, delayMs){
   const p = boardToStage(bx, by);
   const hudRect = document.getElementById('coinHud').getBoundingClientRect();
   const stRect = stageEl.getBoundingClientRect();
-  const tx = hudRect.left + hudRect.width/2 - stRect.left;
-  const ty = hudRect.top + hudRect.height/2 - stRect.top;
+  const sx = (stageEl.clientWidth && stRect.width) ? (stRect.width / stageEl.clientWidth) : 1;
+  const sy = (stageEl.clientHeight && stRect.height) ? (stRect.height / stageEl.clientHeight) : 1;
+  const tx = (hudRect.left + hudRect.width/2 - stRect.left) / sx;
+  const ty = (hudRect.top + hudRect.height/2 - stRect.top) / sy;
   const mx = (p.left + tx)/2 + (Math.random()-.5)*80;
   const my = Math.min(p.top, ty) - 48;
   const d0 = delayMs || 0;
@@ -2194,14 +2216,25 @@ function drawHexPath(ctx, x, y, r){
   }
   ctx.closePath();
 }
-function stepFx(now){
-  const r = stageEl.getBoundingClientRect();
-  fxCtx.clearRect(0, 0, r.width, r.height);
+function stepFx(){
+  const ts = performance.now();
+  const sw = stageEl.clientWidth, sh = stageEl.clientHeight;
+  if (sw && sh){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const bw = Math.round(sw * dpr), bh = Math.round(sh * dpr);
+    if (fxCanvas.width !== bw || fxCanvas.height !== bh || fxDpr !== dpr){
+      fxDpr = dpr;
+      fxCanvas.width = bw;
+      fxCanvas.height = bh;
+    }
+  }
+  clearFxCanvas();
+  fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
 
   for (let i=vfxList.length-1; i>=0; i--){
     const v = vfxList[i];
-    if (now < v.t0) continue;
-    const u = (now - v.t0) / v.dur;
+    if (ts < v.t0) continue;
+    const u = v.dur > 0 ? (ts - v.t0) / v.dur : 1;
     if (u >= 1){ vfxList.splice(i,1); continue; }
     fxCtx.save();
     if (v.type === 'wave'){
@@ -2412,8 +2445,12 @@ function stepFx(now){
     }
     fxCtx.restore();
   }
-  if (particles.length || vfxList.length) fxRAF = requestAnimationFrame(stepFx);
-  else fxRAF = 0;
+  if (particles.length || vfxList.length){
+    fxRAF = requestAnimationFrame(stepFx);
+  } else {
+    clearFxCanvas();
+    fxRAF = 0;
+  }
 }
 function triggerShake(heavy){
   if (REDUCED_MOTION) return;
@@ -2428,6 +2465,9 @@ function showCallout(text){
 }
 
 const boardEl=document.getElementById('board'), stageEl=document.getElementById('stage');
+if (typeof ResizeObserver === 'function'){
+  new ResizeObserver(()=>resizeFxCanvas()).observe(stageEl);
+}
 const fxEl=document.getElementById('fx'), trayEl=document.getElementById('tray');
 const scoreEl=document.getElementById('score'), bestEl=document.getElementById('best');
 const overEl=document.getElementById('over'), stashEl=document.getElementById('stash');
@@ -2843,19 +2883,16 @@ function drawStylePreview(){
     if (idx === 1) svg.appendChild(makeCoinMark(x, y, .98, th));
   });
 
-  const t = T();
   const metaEl = document.getElementById('previewMeta');
   const buyBtn = document.getElementById('previewBuyBtn');
   if (pvLockedObj && !isUnlocked(pvLockedObj)){
     const obj = pvLockedObj;
+    metaEl.innerHTML = '<b>' + obj.name + '</b>';
     if (obj.unlockType === 'coin'){
       const canBuy = coins >= obj.cost;
-      metaEl.innerHTML = canBuy
-        ? t.previewLocked(obj.name, obj.sub)
-        : t.previewLocked(obj.name, obj.sub) + ' · ' + t.needMoreCoins(obj.cost - coins);
       buyBtn.className = 'btn ' + (canBuy ? 'primary on' : 'on');
       buyBtn.disabled = !canBuy;
-      buyBtn.textContent = t.buyBtn(obj.cost);
+      buyBtn.innerHTML = gemSVGString(THEMES[curTheme], 'coin-ico-sm') + obj.cost.toLocaleString();
       buyBtn.onclick = ()=>{
         if (coins < obj.cost){ SFX.nope(); VIB.nope(); return; }
         coins -= obj.cost;
@@ -2871,12 +2908,14 @@ function drawStylePreview(){
         renderStyleScreen();
       };
     } else {
-      metaEl.innerHTML = t.unlockPtsHint(obj.unlock, best);
-      buyBtn.className = 'btn'; buyBtn.disabled = true; buyBtn.onclick = null;
+      buyBtn.className = 'btn on';
+      buyBtn.disabled = true;
+      buyBtn.textContent = obj.unlock.toLocaleString() + ' PTS';
+      buyBtn.onclick = null;
     }
   } else {
     const curObj = THEMES[curTheme] || THEMES.honeycomb;
-    metaEl.innerHTML = t.activePreview(curObj.name, curObj.sub);
+    metaEl.innerHTML = '<b>' + curObj.name + '</b>';
     buyBtn.className = 'btn'; buyBtn.disabled = true; buyBtn.onclick = null;
   }
 }
@@ -3357,8 +3396,10 @@ function boardFit(){
 }
 function boardToStage(x,y){
   const f=boardFit(), s=stageEl.getBoundingClientRect();
-  return { left: (x-f.vb.x)*f.scale + f.ox - s.left,
-           top:  (y-f.vb.y)*f.scale + f.oy - s.top };
+  const sx = (stageEl.clientWidth && s.width) ? (s.width / stageEl.clientWidth) : 1;
+  const sy = (stageEl.clientHeight && s.height) ? (s.height / stageEl.clientHeight) : 1;
+  return { left: ((x-f.vb.x)*f.scale + f.ox - s.left) / sx,
+           top:  ((y-f.vb.y)*f.scale + f.oy - s.top)  / sy };
 }
 function boardToViewport(x,y){
   const f=boardFit();
@@ -3549,6 +3590,7 @@ function clearCells(doomed, gained, opts){
   const ox=opts.cx===undefined?mx:opts.cx, oy=opts.cy===undefined?my:opts.cy;
 
   locked=true;
+  const gen = gameGen;
   let maxDelay=0;
   let totalCoinsWon=0;
   const delays=opts.delays;
@@ -3564,6 +3606,7 @@ function clearCells(doomed, gained, opts){
     }
     if (del>maxDelay) maxDelay=del;
     setTimeout(()=>{
+      if (gen !== gameGen) return;
       n.g.classList.remove('charge');
       n.g.classList.add(opts.popClass || 'pop');
       spawnParticles(n.x, n.y, opts.pColor || cellColor, opts.pCount || 6, opts.pPower || 1.1);
@@ -3579,9 +3622,10 @@ function clearCells(doomed, gained, opts){
   });
   for (let i=0;i<(opts.rings||0);i++)
     ring(ox,oy,opts.ringColor||'#FFDE8A', lead+i*125, (opts.ringScale||5)+i*2, 5.5-i);
-  if (gained>0 && !tutMode) setTimeout(()=>gainFx(mx,my,gained,opts.size||26,false), lead);
-  if (totalCoinsWon>0) setTimeout(()=>gainFx(mx,my,totalCoinsWon,20,true), lead + 120);
+  if (gained>0 && !tutMode) setTimeout(()=>{ if (gen === gameGen) gainFx(mx,my,gained,opts.size||26,false); }, lead);
+  if (totalCoinsWon>0) setTimeout(()=>{ if (gen === gameGen) gainFx(mx,my,totalCoinsWon,20,true); }, lead + 120);
   setTimeout(()=>{
+    if (gen !== gameGen) return;
     doomed.forEach(k=>{ grid.delete(k); coinCells.delete(k); });
     locked=false; paint();
     if (tutMode) onTutStepCleared();
@@ -3652,6 +3696,7 @@ function useItem(src,i,kind,aq,ar){
   }
   const c = nodes.get(K(aq,ar));
   const f = boardFit();
+  const gen = gameGen;
 
   if (kind==='eraser'){
     stash--; drawStash(-1);
@@ -3708,6 +3753,7 @@ function useItem(src,i,kind,aq,ar){
 
     // Phase 2 (200ms): 6방향 실크 광파동(통짜 막대기 제거!) + 타일별 순차 육각 링 충격파 & 방향성 파편
     setTimeout(()=>{
+      if (gen !== gameGen) return;
       triggerShake(true);
       showCallout('TRI-BLAST');
       for (const dir of [0, 60, 120, 180, 240, 300]){
@@ -3715,7 +3761,7 @@ function useItem(src,i,kind,aq,ar){
         spawnAxisSparks(c.x, c.y, dir, beamCol, 8);
       }
       addVfxWave(c.x, c.y, '#FFFFFF', 10, S*4.4*f.scale, 420, 4.2, true);
-      addVfxWave(c.x, c.y, beamCol, 16, S*6.0*f.scale, 580, 2.4, true);
+      addVfxWave(c.x, c.y, beamCol, 16, S*5.6*f.scale, 560, 2.4, true);
       flash('radial-gradient(circle at 50% 50%, '+hexA(beamCol,.34)+', '+hexA(beamCol,0)+' 66%)', 0);
 
       // 각 타일이 파동에 닿는 정확한 타이밍에 개별 육각 리플 + 전진 파편 발사!
@@ -3725,6 +3771,7 @@ function useItem(src,i,kind,aq,ar){
         const d = delays.get(k) || 0;
         const tCol = grid.get(k) || beamCol;
         setTimeout(()=>{
+          if (gen !== gameGen) return;
           addVfxWave(n.x, n.y, tCol, 4, S*1.65*f.scale, 320, 2.6, true);
           if (k !== K(aq,ar)){
             const angDeg = Math.atan2(n.y - c.y, n.x - c.x) * 180 / Math.PI;
@@ -3759,8 +3806,9 @@ function useItem(src,i,kind,aq,ar){
       if (k !== K(aq,ar)) addVfxCurve(c.x, c.y, n.x, n.y, col, 0, 380);
     });
     setTimeout(()=>{
+      if (gen !== gameGen) return;
       triggerShake();
-      addVfxWave(c.x, c.y, col, 16, S*6.8*f.scale, 520, 3.5, false);
+      addVfxWave(c.x, c.y, col, 16, S*5.6*f.scale, 500, 3.5, false);
       flash('radial-gradient(circle at 50% 50%, '+hexA(col,.32)+', '+hexA(col,0)+' 68%)', 0);
       doomed.forEach(k=>{
         const n = nodes.get(k);
@@ -3794,6 +3842,7 @@ function useItem(src,i,kind,aq,ar){
       const a=nodes.get(from), b=nodes.get(to);
       addVfxArc(a.x, a.y, b.x, b.y, '#64C2FF', d, 320);
       setTimeout(()=>{
+        if (gen !== gameGen) return;
         if (b){
           b.g.classList.add('charge');
           addVfxWave(b.x, b.y, '#BCE6FF', 4, S*1.2*f.scale, 260, 2, true);
@@ -3926,6 +3975,8 @@ function loadTutPhase(phase){
 }
 
 function startInteractiveTut(fromGuide){
+  gameGen++;
+  resetFx();
   tutMode = true;
   tutFromGuide = !!fromGuide;
   running = true;
@@ -3936,6 +3987,7 @@ function startInteractiveTut(fromGuide){
   buildGeometry(); render();
   showScreen(null);
   loadTutPhase(0);
+  resizeFxCanvas();
 }
 
 async function finishInteractiveTut(completed){
@@ -4241,12 +4293,14 @@ function saveNow(){
 async function saveGame(){ saveNow(); }
 
 function startGame(state){
+  gameGen++;
   finalizeTally();
   stopTutHandLoop();
+  resetFx();
   tutMode = false;
   document.body.classList.remove('tut-mode');
   overEl.classList.remove('on'); flagEl.classList.remove('on');
-  fxEl.innerHTML=''; grid.clear(); coinCells.clear(); particles=[]; vfxList=[];
+  grid.clear(); coinCells.clear();
   locked=false; recordShown=false;
   bestEl.textContent = best;
   if (state && Array.isArray(state.grid) && Array.isArray(state.tray)){
@@ -4270,6 +4324,7 @@ function startGame(state){
     stash=STASH_START; placed=0; revived=false; sessionRareGems=0;
     buildGeometry(); render(); paint(); drawStash(); newTray();
   }
+  resizeFxCanvas();
   scoreEl.textContent=score;
   running=true;
   updateHud();
@@ -4659,7 +4714,7 @@ async function refreshMenu(){
   applyLang();
   await probeStorage();
   await refreshMenu();
-  buildGeometry(); buildDeck(); render(); paint(); drawStash(); drawTray();
+  buildGeometry(); buildDeck(); render(); paint(); drawStash(); drawTray(); resizeFxCanvas();
   const devReview = (()=>{ try { const h=location.hostname||''; return (h==='localhost'||h==='127.0.0.1'||h.startsWith('192.168.')) && new URLSearchParams(location.search).get('dev')==='review'; } catch(_){ return false; } })();
   if (devReview) showScreen('reviewScreen');
   else if (!maybeShowReviewPrompt()) showScreen('menu');
